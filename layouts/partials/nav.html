@@ -1,0 +1,19 @@
+<nav aria-label="Main" class="site-nav sticky top-0 z-30 bg-base-100">
+  <div>
+    <a class="site-home" href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>
+      <img src="{{ site.Params.avatar | relURL }}" alt="" width="48" height="48">
+      {{ site.Params.headerTitle }}
+    </a>
+    <div class="site-links">
+      <a href="{{ "posts/" | relURL }}" aria-label="Blog" title="Blog" {{ if eq .Section "posts" }}aria-current="page"{{ end }}>
+        <ion-icon name="archive" aria-hidden="true"></ion-icon>
+      </a>
+      <a href="{{ "tags/" | relURL }}" aria-label="Tags" title="Tags" {{ if eq .Section "tags" }}aria-current="page"{{ end }}>
+        <ion-icon name="pricetags" aria-hidden="true"></ion-icon>
+      </a>
+      <a href="{{ "search/" | relURL }}" aria-label="Search" title="Search" {{ if eq .Section "search" }}aria-current="page"{{ end }}>
+        <ion-icon name="search" aria-hidden="true"></ion-icon>
+      </a>
+    </div>
+  </div>
+</nav>

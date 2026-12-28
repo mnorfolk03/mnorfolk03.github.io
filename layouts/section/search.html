@@ -1,0 +1,32 @@
+{{ define "title" }}Search{{ end }}
+{{ define "main" }}
+<main class="max-w-[65ch] mx-auto px-4">
+  <h1 class="text-2xl font-bold mb-4">Search</h1>
+  <label class="input w-full">
+    <input type="search" id="site-search" class="grow" autofocus
+      aria-label="Search the site" placeholder="Search notes, research, and more">
+    <ion-icon name="search"></ion-icon>
+  </label>
+  <p class="mt-4 text-sm text-base-content/75" role="status" id="search-status"></p>
+  <div class="search-results" id="search-results"></div>
+</main>
+{{ end }}
+
+{{ define "js" }}
+{{ $index := slice }}
+{{ range where site.Pages "Kind" "in" (slice "home" "section" "page") }}
+  {{ if ne .Section "search" }}
+    {{ $body := .Plain }}
+    {{ if .IsHome }}
+      {{ $body = printf "%s %s %s %s %s" .Params.role .Params.institution $body .Params.email .Params.github }}
+    {{ end }}
+    {{ range .Resources.ByType "page" }}
+      {{ $body = printf "%s %s %s" $body .Title .Plain }}
+    {{ end }}
+    {{ $body = htmlUnescape $body | replaceRE "\\s+" " " | strings.TrimSpace }}
+    {{ $index = $index | append (dict "title" .Title "url" .RelPermalink "body" $body "tags" .Params.tags "description" .Description) }}
+  {{ end }}
+{{ end }}
+<script id="search-index" type="application/json">{{ $index | jsonify | safeJS }}</script>
+<script src="{{ "js/search.js" | relURL }}" defer></script>
+{{ end }}

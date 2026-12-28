@@ -1,0 +1,21 @@
+# Hugo build output and local caches
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/hugo_stats.json
+/.hugo_cache/
+
+# Local tools and IntelliJ workspace (share .run configurations)
+/.tools/
+/.idea/
+*.iml
+*.iws
+*.ipr
+
+# Local environment and OS metadata
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini

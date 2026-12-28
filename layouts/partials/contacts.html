@@ -1,0 +1,17 @@
+<nav class="contacts" aria-label="Contact">
+  {{ with site.Home.Params.email }}
+    <a href="mailto:{{ . }}" aria-label="Email {{ . }}" title="{{ . }}">
+      <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+    </a>
+  {{ end }}
+  {{ with site.Home.Params.github }}
+    <a href="https://github.com/{{ . }}" rel="me" aria-label="GitHub" title="GitHub">
+      <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
+    </a>
+  {{ end }}
+  {{ with site.Home.Params.linkedin }}
+    <a href="{{ . }}" rel="me" aria-label="LinkedIn" title="LinkedIn">
+      <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
+    </a>
+  {{ end }}
+</nav>

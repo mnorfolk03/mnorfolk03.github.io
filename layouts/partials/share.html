@@ -1,0 +1,21 @@
+<button id="share-post" type="button" hidden data-title="{{ .Title }}"
+        class="p-2 rounded-full cursor-pointer hover:bg-primary hover:text-primary-content"
+        title="Share" aria-label="Share this post">
+  <ion-icon name="share-outline" class="text-xl" aria-hidden="true"></ion-icon>
+</button>
+<script>
+  (() => {
+    const button = document.getElementById('share-post');
+    const shareData = () => ({ title: button.dataset.title, url: location.href });
+    if (!navigator.share || (navigator.canShare && !navigator.canShare(shareData()))) return;
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.share(shareData());
+      } catch (error) {
+        if (error.name !== 'AbortError') button.hidden = true;
+      }
+    });
+  })();
+</script>

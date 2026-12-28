@@ -1,0 +1,54 @@
+/* Only the biography and publications share a grid. */
+.home-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.profile-page {
+  --section-gap: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.profile-heading {
+  text-align: center;
+  border-bottom: 1px solid var(--color-base-300);
+  padding-bottom: 1.25rem;
+  margin-bottom: var(--section-gap);
+}
+.profile-page .prose { max-width: none; line-height: 1.55; }
+.profile-heading h1 {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.profile-page h2 { font-size: 1.2rem; line-height: 1.35; margin-top: 1.4rem; }
+.profile-page :is(h1, h2, p) { margin-bottom: 0; }
+.profile-page p { margin-top: .7rem; }
+.profile-page h2:first-child { margin-top: 0; }
+.publications dl { margin: 0; }
+.publications dt { margin-top: .8rem; font-weight: 600; line-height: 1.35; }
+.publications dd { margin: .2rem 0 0; padding: 0; font-size: .9rem; line-height: 1.4; }
+.recent-posts {
+  margin-top: var(--section-gap);
+  border-top: 1px solid var(--color-base-300);
+  padding-top: 1rem;
+}
+.post-previews { display: grid; gap: 1rem; margin-top: .75rem; }
+.post-previews figure { flex: none; }
+.post-previews img { width: auto; max-width: 5rem; max-height: 5rem; }
+.recent-posts a h2 { font-size: 1rem; }
+@media (min-width: 60rem) {
+  .home-columns {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+  .post-previews { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .post-previews > a { align-items: flex-start; }
+}
+@media (min-width: 60rem) and (max-height: 50rem) {
+  .profile-page { --section-gap: 1rem; }
+  .profile-heading { padding-bottom: 1rem; }
+  .profile-page .prose { line-height: 1.45; }
+  .profile-page h2:not(:first-child) { margin-top: 1rem; }
+  .profile-page p { margin-top: .5rem; }
+}

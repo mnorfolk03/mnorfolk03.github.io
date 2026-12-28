@@ -1,0 +1,37 @@
+baseURL = "https://mnorfolk03.github.io/"
+title = "Maxwell Norfolk"
+theme = "dream"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+timeZone = "America/New_York"
+
+[params]
+author = "Maxwell Norfolk"
+description = "Maxwell Norfolk, PhD student at Penn State studying database systems and compilers."
+zenMode = true
+showPostTaxonomies = true
+lightTheme = "emerald"
+darkTheme = "forest"
+stickyNav = true
+headerTitle = "Maxwell Norfolk"
+avatar = "img/IMG_1084.jpg"
+noDefaultSummaryCover = true
+showSummaryCoverInPost = true
+imageZoomableInPost = true
+
+[params.advanced]
+customCSS = ["css/site.css?v=2"]
+customJS = ["js/highlight.js"]
+
+[markup.goldmark.parser.attribute]
+block = true
+
+[markup.goldmark.extensions]
+strikethrough = false
+
+[markup.goldmark.extensions.extras]
+delete.enable = true
+insert.enable = true
+mark.enable = true
+subscript.enable = true
+superscript.enable = true

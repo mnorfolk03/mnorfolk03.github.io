@@ -1,0 +1,120 @@
+.breadcrumbs { display: none; }
+.theme-switcher {
+  display: flex;
+  gap: .25rem;
+  padding: .2rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 2rem;
+}
+.theme-switcher button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+}
+.theme-switcher button[aria-pressed="true"],
+.theme-switcher button:focus-visible {
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+}
+@media (hover: hover) {
+  .theme-switcher button:hover {
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+}
+@media (pointer: coarse) {
+  .theme-switcher button { width: 2.75rem; height: 2.75rem; }
+}
+#dream-single-post-content :is(h2, h3, [id^="fn"]) { scroll-margin-top: 5rem; }
+#dream-single-post-content .highlight { overflow-x: auto; }
+.mermaid > svg { display: block; margin-inline: auto; }
+#dream-single-post-content summary { cursor: pointer; font-weight: 600; }
+.timeline-post { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.timeline-post img { flex: none; width: auto; height: auto; max-width: min(100%, 6rem); max-height: 6rem; margin: 0; border-radius: .4rem; }
+#dream-single-post-content > figure:first-child img { width: auto; max-width: 100%; height: auto; max-height: 70vh; margin-inline: auto; border-radius: .65rem; }
+@media (max-width: 36rem) {
+  .timeline-post { flex-direction: column; align-items: flex-start; gap: .35rem; }
+}
+/* Keep Dream's navigation, page content and footer on the same edges. */
+.site-nav > div, .front > .container {
+  width: min(90%, 60rem);
+  max-width: none;
+  margin-inline: auto;
+}
+.front > .container > :is(main, div, footer),
+.front main > header,
+.front main .dream-zen-posts {
+  max-width: none;
+  padding-inline: 0;
+}
+.front > .container > div:has(#dream-single-post-main) { display: block; }
+#dream-single-post-main,
+.front > .container > div:has(.timeline) > div,
+.front .timeline-end { max-width: none; }
+@media (min-width: 60rem) {
+  .front .timeline-end { justify-self: stretch; }
+  #dream-single-post-main { font-size: 1.125rem; overflow-wrap: anywhere; }
+}
+.front footer {
+  margin-top: clamp(1.5rem, 4vh, 3rem);
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-base-300);
+}
+.front:has(.profile-page) footer {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+@media (min-width: 60rem) and (max-height: 50rem) {
+  .front footer { margin-top: 1rem; padding-block: .65rem; }
+}
+.site-nav > div, .site-home, .site-links { display: flex; align-items: center; }
+/* The navigation supplies the entire gap above the page title. */
+.site-nav { padding-block: .5rem; }
+.front > .container > :first-child { margin-top: 0; }
+.front main > header:first-child { padding-top: 0; }
+.site-nav > div { justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.site-home { gap: .65rem; font-size: 1.125rem; font-weight: 600; }
+.site-home img { border-radius: 50%; object-fit: cover; height: 3rem; }
+.site-links { margin-left: auto; gap: .25rem; }
+@media (max-width: 400px) {
+  .site-nav > div, .front > .container { width: calc(100% - 1.25rem); }
+  .site-home { gap: .4rem; font-size: 1rem; }
+  .site-home img { width: 2.25rem; height: 2.25rem; }
+  .site-links { gap: 0; }
+}
+.contacts { display: flex; margin: 0 0 .25rem -.5rem; }
+.site-links a, .contacts a {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: 1.35rem;
+}
+.site-links a:is(:hover, :focus-visible, [aria-current]),
+.contacts a:is(:hover, :focus-visible) {
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+}
+.prose, .prose :is(h1, h2, h3, a, strong) { color: var(--color-base-content); }
+html[data-theme="emerald"] .prose { color: #485568; }
+.search-results a { display: block; padding-block: 1.25rem; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.search-results p { margin-top: .35rem; font-size: .95rem; overflow-wrap: anywhere; }
+.search-results a:hover h2 { text-decoration: underline; }
+.search-results mark, mark.search-hit { background: #c2efd9; color: #123929; }
+.clear-highlights {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 40;
+  padding: .5rem .9rem;
+  border-radius: 2rem;
+  background: var(--color-base-content);
+  color: var(--color-base-100);
+  font-size: .875rem;
+  cursor: pointer;
+}
