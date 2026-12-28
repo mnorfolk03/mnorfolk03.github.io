@@ -6,6 +6,8 @@ enableRobotsTXT = true
 timeZone = "America/New_York"
 
 [params]
+favicon = '''<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=mathbb">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=mathbb">'''
 author = "Maxwell Norfolk"
 description = "Maxwell Norfolk, PhD student at Penn State studying database systems and compilers."
 zenMode = true
